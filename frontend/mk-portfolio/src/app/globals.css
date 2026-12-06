@@ -1,0 +1,153 @@
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================
+   MK DESIGN SYSTEM
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --background: #F8FAFC;
+  --foreground: #101828;
+
+  --surface: #FFFFFF;
+  --surface-secondary: #F1F5F9;
+
+  --text-secondary: #344054;
+  --text-muted: #667085;
+
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+
+  --border: #E4E7EC;
+  --border-strong: #D0D5DD;
+
+  --success: #16A34A;
+
+  --selection: #BFDBFE;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* DARK THEME */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0B1120;
+  --foreground: #E2E8F0;
+
+  --surface: #111C2E;
+  --surface-secondary: #17243A;
+
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --accent-soft: #172B4D;
+
+  --border: hsl(216, 32%, 22%);
+  --border-strong: #334155;
+
+  --success: #4ADE80;
+
+  --selection: #1E40AF;
+}
+
+/* TAILWIND THEME TOKENS */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-success: var(--success);
+
+  --font-sans: var(--font-manrope);
+  --font-mono: var(--font-jetbrains);
+}
+
+/* =========================================
+   GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--foreground);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ACCESSIBILITY */
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,123 @@
+
+.mk-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080f20;
+  color: #f8fafc;
+}
+
+.mk-intro::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.13);
+  filter: blur(120px);
+  pointer-events: none;
+}
+
+.mk-intro-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(96, 165, 250, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 165, 250, 0.12) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+  pointer-events: none;
+}
+
+.mk-intro-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.mk-intro-logo {
+  filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.25));
+}
+
+.mk-intro-name {
+  margin-top: 24px;
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.mk-intro-tagline {
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: clamp(12px, 1.6vw, 14px);
+  letter-spacing: 0.03em;
+}
+
+.mk-intro-controls {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mk-intro-control {
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+  padding: 9px 15px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.mk-intro-control:hover {
+  border-color: #60a5fa;
+  color: #fff;
+}
+
+.mk-intro-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: #60a5fa;
+  box-shadow: 0 0 12px #3b82f6;
+  transform-origin: left;
+}
+
+@media (max-width: 480px) {
+  .mk-intro-controls {
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+    justify-content: center;
+  }
+
+  .mk-intro-logo svg {
+    width: 185px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-intro *,
+  .mk-intro *::before,
+  .mk-intro *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
